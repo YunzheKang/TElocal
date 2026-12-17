@@ -2,6 +2,8 @@
 
 [Reproduction instructions](../README.md) · [Upstream baseline](https://github.com/mhammell-laboratory/TElocal/tree/1a168c299714fc55df7dd93359f553759b95c810) · [Implementation only](https://github.com/YunzheKang/TElocal/commit/c3461b32dffbe394873dc1afc4a2f1f2c8f475b1)
 
+## Paired tests on macOS
+
 The tested module in [599c994](https://github.com/YunzheKang/TElocal/tree/599c9942fd8bc85775b966734f786161ed841abe) is byte-identical to the implementation-only commit. Both versions ran in fresh processes on the same 16 GiB Mac with CPython 3.9.6. The two values in each cell show upstream → modified. Build times exclude GTF generation, interpreter startup, serialization and hashing. RSS columns show cumulative process peaks through each stage.
 
 | Input | Rows | Names | Build (s) | Build + save (s) | Build speedup | Build RSS (MiB) | RSS through save (MiB) |
@@ -16,9 +18,28 @@ The tested module in [599c994](https://github.com/YunzheKang/TElocal/tree/599c99
 
 All paired protocol 2 index hashes matched. [Distinct names](paired.tsv) shows two trials in reversed order, summarized above by their mean. [Repeated names](repeated.tsv) and [dm6](dm6.tsv) are single runs. Some experiments overlapped, so timings and RSS can vary. The dm6 input uses real UCSC DNA, LINE, LTR and RC fragments with one ID per row. The first line gives the source checksum. Subsequent lines follow paired.tsv without the run column.
 
-## Large synthetic run
+## Human GRCh38 RepeatMasker annotation
 
-[One modified build](scale.tsv) with 4,832,405 unique IDs took 159.92 s to build and 21.77 s to save. Peak RSS reached 4.53 GiB during construction and 5.41 GiB through serialization. Only the record count approximates a human annotation. The intervals were 300 bp long and spaced 600 bp apart. No upstream comparison or reload was performed at this scale.
+[Measurements and checksums](grch38.json) · [Tested source](https://github.com/YunzheKang/TElocal/blob/c3461b32dffbe394873dc1afc4a2f1f2c8f475b1/TElocal_Toolkit/TEindex.py)
+
+One Linux HPC run used a single allocated AMD CPU core and CPython 3.14.6. The candidate used the exact implementation-only module from this PR. The pre-sorted GTF contained 4,832,405 rows with distinct element names across 708 reference sequences. Its SHA-256 matched the archived input used by an earlier wrapper that accelerated name lookups with a set-backed list subclass.
+
+| Stage | Wall time | Process peak RSS through stage |
+|---|---:|---:|
+| Read GTF and build index | 166.39 s | 4.67 GiB |
+| Serialize to protocol 2, write and close file | 24.22 s | 6.69 GiB |
+| **Build + write** | **190.61 s** | **6.69 GiB** |
+| Reload in a separate counting container | 28.95 s | 7.20 GiB |
+
+The new index and the archived wrapper index were **byte-identical** (953,546,186 bytes each, matching SHA-256 and a successful full-file comparison with `cmp`). The counting container used its installed module and CPython 3.14.6. It recovered all reference, name and length counts, a plain element list, and entries for L1HS, L1PA2 and L1PA3.
+
+The earlier wrapper recorded 221.265 s including brief consistency checks and a file rename. Its peak RSS was unavailable. Both implementations accelerate membership checks. The unmodified upstream run did not finish, so no full-genome speedup or memory delta against upstream can be inferred.
+
+Timing used `time.perf_counter()` around `TEfeatures.build()` and a separate `pickle.dump(..., protocol=2)` through file close. Input sorting, checksums, validation and reload are excluded from the combined time. Linux `ru_maxrss` reports the cumulative high-water mark of each Python process in KiB. The reload row measures only unpickling in a fresh process, before consistency checks. The GTF and index are not redistributed.
+
+## Large synthetic run on macOS
+
+[One modified build](scale.tsv) with 4,832,405 unique IDs took 159.92 s to build and an additional 21.77 s to serialize and write the file. Peak RSS reached 4.53 GiB during construction and 5.41 GiB through serialization. Only the record count approximates a human annotation. The intervals were 300 bp long and spaced 600 bp apart. No upstream comparison or reload was performed for this synthetic run.
 
 ## Compatibility
 

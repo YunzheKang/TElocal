@@ -1,0 +1,38 @@
+{
+  "candidate_commit": "c3461b32dffbe394873dc1afc4a2f1f2c8f475b1",
+  "input_sha256": "1d5ec5fda21589d4704855e69643c40532716ccec41b549e6f4a80b597859786",
+  "input_bytes": 739492388,
+  "cpus": 1,
+  "build": {
+    "build_s": 166.39207602199167,
+    "save_s": 24.218209959100932,
+    "build_peak_KiB": 4894240,
+    "through_save_peak_KiB": 7019220,
+    "module_sha256": "eedcf621fa3819326b698fd67386ed6399b8fc3203f45ff834704832c44bd62a",
+    "loci": 4832405,
+    "lengths": 4832405,
+    "unique_identities": 4832405,
+    "references": 708,
+    "plain_list": true,
+    "python": "3.14.6",
+    "size": 953546186
+  },
+  "reload": {
+    "load_s": 28.950539719779044,
+    "load_peak_KiB": 7549544,
+    "loci": 4832405,
+    "lengths": 4832405,
+    "unique_identities": 4832405,
+    "references": 708,
+    "plain_list": true,
+    "python": "3.14.6",
+    "size": 953546186
+  },
+  "build_plus_save_s": 190.6102859810926,
+  "wrapper_builder_seconds": 221.265,
+  "wrapper_bytes": 953546186,
+  "protocol": 2,
+  "wrapper_sha256": "3f987435ac1df8a754836373eadbcf915de67a1e8b4aae675920205a69cf69c4",
+  "candidate_sha256": "3f987435ac1df8a754836373eadbcf915de67a1e8b4aae675920205a69cf69c4",
+  "cmp_exit": 0
+}

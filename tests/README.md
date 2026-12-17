@@ -53,3 +53,18 @@ disk space. It does not establish equivalence at this scale.
 ```sh
 python3 -B tests/benchmark_index.py "$base" --rows 4832405 --candidate-only
 ```
+
+## Full GRCh38 check on Linux
+
+[Report](results/README.md#human-grch38-repeatmasker-annotation) · [Measurements and input digest](results/grch38.json)
+
+The [measurement script](measure_grch38.py) is the harness used for this specific input. It checks the source digest and expected annotation counts. The input and archived index are not bundled. To repeat the timing with the same input, use a fresh checkout of the benchmark revision. Place a symlink named `sorted-from-attempt.gtf` in the repository root pointing to the pre-sorted GTF with the recorded SHA-256. The builder stores that relative filename in the pickle.
+
+From the repository root, run the first command in the builder environment and the second in a separate environment with TElocal installed. Both environments must see the same working directory.
+
+```sh
+PYTHONPATH="$PWD" python3 -B tests/measure_grch38.py build
+python3 -I -B tests/measure_grch38.py reload
+```
+
+Use a fresh directory without an existing `candidate.locInd`, `build.json` or `reload.json`. The isolated reader uses its installed TElocal module. The script prints process measurements and checks counts on reload. For the historical comparison, we also checked the archived digest and ran `cmp` on the two full files. Byte equality can depend on the Python environment and input filename.
