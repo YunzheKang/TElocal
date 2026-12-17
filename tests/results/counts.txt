@@ -1,0 +1,21 @@
+3	2	0.0001	0.0002	15.17	15.25	915	66ce188b5dce73df911e962283bfcc34c63a97272bb42cde6725dd986e99b5b2
+upstream uniq gene/TE	reads.bam
+"G"	4
+A:L1HS:L1:LINE	8
+B:L1HS:L1:LINE	3
+
+upstream multi gene/TE	reads.bam
+"G"	4
+A:L1HS:L1:LINE	13
+B:L1HS:L1:LINE	8
+
+3	2	0.0001	0.0003	14.88	14.94	915	66ce188b5dce73df911e962283bfcc34c63a97272bb42cde6725dd986e99b5b2
+candidate uniq gene/TE	reads.bam
+"G"	4
+A:L1HS:L1:LINE	8
+B:L1HS:L1:LINE	3
+
+candidate multi gene/TE	reads.bam
+"G"	4
+A:L1HS:L1:LINE	13
+B:L1HS:L1:LINE	8

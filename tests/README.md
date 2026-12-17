@@ -1,5 +1,7 @@
 # Index regression and performance checks
 
+[View the benchmark results and raw measurements](results/README.md)
+
 Run from the candidate checkout on macOS or Linux. Use the same Python interpreter
 for both versions. Only the BAM check requires pysam. The scripts use temporary
 files and do not need any private sequencing data.
